@@ -1,0 +1,108 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        
+        </script>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belanjalapak - Daftar</title>
+    <link href="output.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="flex items-center justify-between px-4 py-3">
+            <div class="flex items-center gap-3">
+                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+                <h1 class="text-xl font-bold text-red-500">Belanjalapak</h1>
+            </div>
+            <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h18l-2 13H5L3 3zm4 15a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4z" />
+            </svg>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 py-6">
+        <section class="bg-white rounded-lg shadow-sm p-6">
+            <h2 class="text-2xl font-bold text-red-500 text-center mb-6">Belanjalapak</h2>
+            <p class="text-center mb-6">Daftar akun di sini!</p>
+
+            <form class="space-y-4">
+                <div>
+                    <input type="text" placeholder="E-mail atau Nomor Telepon" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+                <div>
+                    <input type="password" placeholder="Password" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <p class="text-xs text-gray-500 mt-1">Digunakan untuk pencarian E-wallet</p>
+                </div>
+                <div>
+                    <input type="password" placeholder="Konfirmasi Password" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" id="terms" class="mr-2">
+                    <label for="terms" class="text-sm text-gray-600">
+                        Saya telah membaca dan menyetujui 
+                        <a href="#" class="text-red-500 hover:underline">Aturan Penggunaan</a> dan 
+                        <a href="#" class="text-red-500 hover:underline">Kebijakan Privasi Belanjalapak</a>
+                    </label>
+                </div>
+                <button type="submit" class="w-full bg-red-500 text-white font-semibold py-2 rounded-lg hover:bg-red-600 transition">Daftar</button>
+                <div class="text-center my-4">atau</div>
+                <button type="button" class="w-full bg-gray-200 text-gray-800 font-semibold py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-300 transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.985,9.302-11.281l-3.607-0.306h-0.002z"/>
+                    </svg>
+                    Daftar dengan Google
+                </button>
+                <p class="text-center text-sm text-gray-600 mt-4">Sudah mendaftar? <a href="login.html" class="text-red-500 hover:underline">Masukan Login</a></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-8 mt-6">
+        <p class="text-center text-gray-600">© 2025 Belanjalapak.com. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

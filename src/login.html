@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belanjalapak - Login</title>
+    <link href="output.css" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="bg-gray-100">
+    <div class="max-w-sm mx-auto bg-white min-h-screen relative" id="login-page">
+        <main class="px-5 py-6">
+            <div class="max-w-full">
+                <div class="text-center mb-2">
+                    <h1 class="text-red-500 text-2xl font-bold">Belanjalapak</h1>
+                </div>
+                
+                <p class="text-center text-sm text-gray-600 mb-8">
+                    Belum buat akun? <span class="text-red-500 cursor-pointer hover:underline" onclick="showRegistrationPage()">Daftar segera yuk</span>
+                </p>
+                
+                <form class="space-y-4" id="login-form" action="/login" method="POST">
+                    <div>
+                        <label for="login-email-phone" class="sr-only">E-mail atau Nomor Telepon</label>
+                        <input type="text" id="login-email-phone" placeholder="E-mail atau Nomor Telepon" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg text-base transition-colors focus:outline-none focus:border-red-500"
+                            aria-required="true">
+                    </div>
+                    
+                    <div>
+                        <label for="login-password" class="sr-only">Password</label>
+                        <input type="password" id="login-password" placeholder="Password" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg text-base transition-colors focus:outline-none focus:border-red-500"
+                            aria-required="true">
+                    </div>
+                    
+                    <div class="flex justify-between items-center mb-6 text-sm">
+                        <div class="flex items-center gap-2 text-gray-600">
+                            <input type="checkbox" id="remember-me" aria-label="Ingat saya">
+                            <label for="remember-me">Ingat saya</label>
+                        </div>
+                        <a href="#" class="text-red-500 no-underline hover:underline">Lupa Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-3 bg-red-500 text-white border-none rounded-lg text-base font-semibold cursor-pointer transition-colors hover:bg-red-600 mb-4">
+                        Login
+                    </button>
+                    
+                    <div class="relative my-4 text-gray-600">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="bg-white px-4">ATAU</span>
+                        </div>
+                    </div>
+                    
+                    <div id="g_id_onload"
+                        data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                        data-callback="handleGoogleSignIn"
+                        data-auto_prompt="false">
+                    </div>
+                    <div class="g_id_signin"
+                        data-type="standard"
+                        data-size="large"
+                        data-theme="outline"
+                        data-text="sign_in_with"
+                        data-shape="rectangular"
+                        data-logo_alignment="left">
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <div class="max-w-sm mx-auto bg-white min-h-screen relative hidden" id="registration-page">
+        <main class="px-5 py-6">
+            <div class="max-w-full">
+                <div class="text-center mb-2">
+                    <h1 class="text-red-500 text-2xl font-bold">Belanjalapak</h1>
+                </div>
+                
+                <p class="text-center text-sm text-gray-600 mb-8">
+                    Sudah punya akun? <span class="text-red-500 cursor-pointer hover:underline" onclick="showLoginPage()">Login sekarang</span>
+                </p>
+                
+                <form class="space-y-4" id="registration-form" action="/register" method="POST">
+                    <div>
+                        <label for="register-name" class="sr-only">Nama Lengkap</label>
+                        <input type="text" id="register-name" placeholder="Nama Lengkap" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg text-base transition-colors focus:outline-none focus:border-red-500"
+                            aria-required="true">
+                    </div>
+                    
+                    <div>
+                        <label for="register-email-phone" class="sr-only">E-mail atau Nomor Telepon</label>
+                        <input type="text" id="register-email-phone" placeholder="E-mail atau Nomor Telepon" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg text-base transition-colors focus:outline-none focus:border-red-500"
+                            aria-required="true">
+                    </div>
+                    
+                    <div>
+                        <label for="register-password" class="sr-only">Password</label>
+                        <input type="password" id="register-password" placeholder="Password" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg text-base transition-colors focus:outline-none focus:border-red-500"
+                            aria-required="true">
+                    </div>
+                    
+                    <button type="submit" class="w-full py-3 bg-red-500 text-white border-none rounded-lg text-base font-semibold cursor-pointer transition-colors hover:bg-red-600 mb-4">
+                        Daftar
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showRegistrationPage() {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('registration-page').classList.remove('hidden');
+        }
+
+        function showLoginPage() {
+            document.getElementById('registration-page').classList.add('hidden');
+            document.getElementById('login-page').classList.remove('hidden');
+        }
+        
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const emailPhone = document.getElementById('login-email-phone').value;
+    const password = document.getElementById('login-password').value;
+    const rememberMe = document.getElementById('remember-me').checked;
+
+    if (!emailPhone || !password) {
+        alert('Harap isi semua kolom!');
+        return;
+    }
+
+    console.log('Login attempt:', { emailPhone, password, rememberMe });
+    if (rememberMe) {
+        localStorage.setItem('rememberMe', 'true');
+        localStorage.setItem('emailPhone', emailPhone);
+    } else {
+        localStorage.removeItem('rememberMe');
+        localStorage.removeItem('emailPhone');
+    }
+
+    window.location.href = "homepage.html";
+});
+
+        document.getElementById('registration-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const emailPhone = document.getElementById('register-email-phone').value;
+            const password = document.getElementById('register-password').value;
+
+            if (!name || !emailPhone || !password) {
+                alert('Harap isi semua kolom!');
+                return;
+            }
+
+            console.log('Registration attempt:', { name, emailPhone, password });
+            alert('Pendaftaran berhasil! (Simulasi)');
+            showLoginPage();
+        });
+
+        function handleGoogleSignIn(response) {
+
+            const userObject = JSON.parse(atob(response.credential.split('.')[1]));
+            console.log('Google Sign-In:', {
+                id: userObject.sub,
+                email: userObject.email,
+                name: userObject.name
+            });
+            alert(`Login dengan Google berhasil! Selamat datang, ${userObject.name}`);
+        }
+
+        window.addEventListener('load', function() {
+            if (localStorage.getItem('rememberMe') === 'true') {
+                document.getElementById('remember-me').checked = true;
+                document.getElementById('login-email-phone').value = localStorage.getItem('emailPhone') || '';
+            }
+        });
+    </script>
+</body>
+</html>

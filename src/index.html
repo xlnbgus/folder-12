@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belanjalapak - Home</title> 
+    <link href="output.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="flex items-center justify-between px-4 py-3">
+            <div class="flex items-center gap-3">
+                <h1 class="text-xl font-bold text-red-500">Belanjalapak</h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="homepage.html" class="bg-red-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-red-600 transition">Homepage</a>
+                <a href="login.html" class="bg-white border border-red-500 text-red-500 font-semibold px-4 py-2 rounded-lg hover:bg-red-50 transition">Masuk</a>
+                <a href="register.html" class="bg-red-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-red-600 transition">Daftar</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        <section class="bg-gradient-to-r from-red-500 to-red-600 rounded-lg p-6 text-white mb-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold">🎉 Promo Spesial Hari Ini</h2>
+                    <p class="text-lg mt-1">Diskon hingga 85% untuk produk pilihan</p>
+                </div>
+                <button class="bg-white text-red-500 font-semibold px-4 py-2 rounded-lg hover:bg-gray-100 transition">
+                    Lihat Penawaran
+                </button>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-4 gap-4 mb-6">
+            <div class="flex items-center gap-2 bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition">
+                <span class="text-xl">🛍️</span>
+                <span class="font-semibold">Semua Kategori</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition">
+                <span class="text-xl">📱</span>
+                <span class="font-semibold">Produk Original</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition">
+                <span class="text-xl">🎁</span>
+                <span class="font-semibold">Gratis Ongkir</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition">
+                <span class="text-xl">⚡</span>
+                <span class="font-semibold">Super Saver</span>
+            </div>
+        </section>
+
+        <section class="mb-6">
+            <h3 class="text-xl font-semibold mb-4">Kategori Populer</h3>
+            <div class="grid grid-cols-4 gap-4">
+                <div class="flex items-center gap-2 bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition">
+                    <span class="text-xl">👗</span>
+                    <span class="font-semibold">Fashion</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition">
+                    <span class="text-xl">📱</span>
+                    <span class="font-semibold">Elektronik</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition">
+                    <span class="text-xl">⚽</span>
+                    <span class="font-semibold">Olahraga</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition">
+                    <span class="text-xl">🏠</span>
+                    <span class="font-semibold">Rumah</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">⚡ Flash Sale</h3>
+                <div class="flex items-center gap-2">
+                    <span>Berakhir dalam</span>
+                    <span id="timer" class="bg-red-500 text-white px-3 py-1 rounded-lg font-semibold">23:45:12</span>
+                </div>
+            </div>
+            <div id="flash-sale-products" class="grid grid-cols-2 gap-4"></div>
+            <div class="text-center mt-6">
+                <button class="text-red-500 font-semibold hover:underline">Lihat Produk Lainnya</button>
+            </div>
+        </section>
+    
+        <section class="bg-white rounded-lg p-6 shadow-sm mb-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg font-semibold">💳 Cashback hingga 50%</h3>
+                    <p class="text-gray-600">Untuk semua transaksi dengan kartu kredit</p>
+                </div>
+                <button class="text-red-500 font-semibold hover:underline">Selengkapnya</button>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg p-6 shadow-sm mb-6">
+            <h3 class="text-lg font-semibold mb-2">📱 Download Aplikasi Sekarang!</h3>
+            <p class="text-gray-600 mb-4">Nikmati pengalaman belanja yang lebih lengkap dengan fitur eksklusif</p>
+            <div class="flex gap-4">
+                <button class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">Android</button>
+                <button class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">iOS</button>
+            </div>
+        </section>
+
+        <section class="mb-6">
+            <h3 class="text-lg font-semibold mb-2">💌 Dapatkan Penawaran Terbaik</h3>
+            <p class="text-gray-600 mb-4">Berlangganan newsletter untuk mendapatkan promo eksklusif</p>
+            <div class="flex gap-4">
+                <input type="email" placeholder="Masukkan email Anda" class="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-red-500">
+                <button class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">Daftar</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-4 gap-6">
+                <div>
+                    <h4 class="text-lg font-bold text-red-500 mb-4">Belanjalapak</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Tentang Kami</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Karir</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Blog</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Pembeli</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Cara Belanja</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Pembayaran</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Pengiriman</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Return</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Penjual</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Cara Jualan</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Keuntungan</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Promosi</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Seller Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Bantuan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Pusat Bantuan</a></li>
+                        <li><a href="#" class="text-gray-istransition-colors"></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Hubungi Kami</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Panduan</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-6">
+                <h4 class="text-lg font-semibold mb-4">Ikuti Kami</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="text-xl">📘</a>
+                    <a href="#" class="text-xl">📷</a>
+                    <a href="#" class="text-xl">🐦</a>
+                    <a href="#" class="text-xl">📺</a>
+                </div>
+            </div>
+            <p class="text-center text-gray-600 mt-6">© 2025 Belanjalapak.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+ 
+    <script src="script.js"></script>
+
+</body>
+
+</html>
